@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6d4aff">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Akıllı Sepet</title>
+<style>
+:root{--ink:#24213b;--muted:#77748e;--purple:#6d4aff;--pink:#ff5ea8;--cyan:#28c7d8;--yellow:#ffc857;--green:#21b887;--bg:#f6f5ff;--card:#fff;--line:#eeecf7;--shadow:0 12px 32px #30205d12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);padding-bottom:86px}
+button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1120px;margin:auto;padding:18px 18px 30px}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:24px;color:#fff;background:linear-gradient(120deg,#6d4aff 0%,#8a52e8 48%,#ff5ea8 100%);box-shadow:0 18px 40px #704aff30}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#ffffff18;right:-70px;top:-100px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:46px;height:46px;border-radius:16px;background:#ffffff25;display:grid;place-items:center;font-size:25px;backdrop-filter:blur(8px)}h1{font-size:23px;margin:0;letter-spacing:-.7px}.sub{font-size:12px;opacity:.85;margin-top:3px}.date-pill{font-size:12px;background:#ffffff24;padding:9px 12px;border-radius:99px;white-space:nowrap}
+.hero-content{position:relative;z-index:1;margin-top:24px;display:flex;justify-content:space-between;align-items:end;gap:12px}.hero h2{font-size:clamp(22px,4vw,32px);margin:0 0 7px;letter-spacing:-1px}.hero p{margin:0;font-size:13px;opacity:.9}.hero-emoji{font-size:52px;filter:drop-shadow(0 8px 8px #391b6a33)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.stat{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:15px;box-shadow:var(--shadow);min-width:0}.stat .ico{font-size:20px}.stat strong{display:block;font-size:21px;margin:8px 0 2px;letter-spacing:-.5px}.stat small{color:var(--muted);font-size:11px}
+.nav{display:flex;gap:8px;overflow:auto;padding:3px 0 12px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.tab{flex:0 0 auto;border-radius:13px;padding:10px 14px;background:#fff;color:#77748e;border:1px solid var(--line);font-size:13px;font-weight:700}.tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{display:none}.panel.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0 14px}.section-head h2{font-size:19px;margin:0;letter-spacing:-.5px}.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.btn{background:var(--purple);color:#fff;padding:11px 15px;border-radius:13px;font-size:12px;font-weight:800;box-shadow:0 6px 15px #6d4aff30}.btn.secondary{background:#f0edff;color:var(--purple);box-shadow:none}.btn.dark{background:var(--ink);box-shadow:none}.btn.danger{background:#fff0f3;color:#e34d73;box-shadow:none}.btn.small{padding:8px 10px;font-size:11px;border-radius:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.formrow{display:flex;gap:8px;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:120px}.field label{font-size:11px;color:var(--muted);font-weight:700}.field input,.field select,.search{width:100%;border:1px solid var(--line);background:#faf9ff;border-radius:12px;padding:11px 12px;outline:none;color:var(--ink);min-width:0}.field input:focus,.field select:focus,.search:focus{border-color:#a897ff;box-shadow:0 0 0 3px #6d4aff12}
+.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}.toolbar .search{flex:1}.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.chip{padding:7px 11px;border-radius:99px;background:#f1efff;color:#7461c7;font-size:11px;font-weight:700}.chip.selected{background:var(--purple);color:#fff}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.product{border:1px solid var(--line);border-radius:17px;padding:13px;background:#fff;position:relative;min-width:0}.product .emoji{height:62px;border-radius:13px;background:linear-gradient(135deg,#f2efff,#fff0f6);display:grid;place-items:center;font-size:34px;margin-bottom:10px}.product h3{font-size:13px;margin:0 0 3px}.product .meta{font-size:10px;color:var(--muted)}.product-foot{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:11px}.price{font-size:14px;font-weight:900;color:var(--purple)}.add{width:30px;height:30px;border-radius:10px;background:#eeeaff;color:var(--purple);font-size:18px;font-weight:800}
+.list{display:flex;flex-direction:column;gap:8px}.listitem{display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:10px;border-radius:14px}.listitem.done{opacity:.55}.listitem.done .itemname{text-decoration:line-through}.check{width:22px;height:22px;border-radius:7px;border:2px solid #c9c3e6;background:#fff;flex:0 0 auto}.check.on{background:var(--green);border-color:var(--green);color:white}.iteminfo{flex:1;min-width:0}.itemname{font-weight:800;font-size:12px}.itemsub{font-size:10px;color:var(--muted);margin-top:3px}.itemprice{font-size:12px;font-weight:900;white-space:nowrap}
+.progress{height:9px;background:#eeeaf9;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--green));width:0}
+.empty{text-align:center;padding:28px 12px;color:var(--muted)}.empty div{font-size:34px;margin-bottom:7px}.empty strong{display:block;color:var(--ink);font-size:13px;margin-bottom:4px}
+.category-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+.tablewrap{overflow:auto}.compare{width:100%;border-collapse:collapse;font-size:12px}.compare th,.compare td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.compare th{color:var(--muted);font-size:10px}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:none;justify-content:space-around;padding:9px 8px calc(9px + env(safe-area-inset-bottom))}.bottomnav button{background:none;color:#8b879f;font-size:10px;font-weight:700;display:grid;gap:3px;justify-items:center}.bottomnav button span{font-size:20px}.bottomnav button.active{color:var(--purple)}
+.modalback{position:fixed;inset:0;background:#21183b80;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modalback.show{display:flex}.modal{width:min(440px,100%);background:#fff;border-radius:22px;padding:19px;box-shadow:0 20px 60px #0003}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modalhead h3{margin:0}.x{background:#f3f1fa;border-radius:10px;width:32px;height:32px;color:var(--ink);font-size:18px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:11px 16px;border-radius:12px;font-size:12px;transition:.25s;z-index:30;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}
+.settings-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);gap:12px}.settings-row:last-child{border:0}.settings-row strong{font-size:12px}.settings-row small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+@media(max-width:760px){.app{padding:12px 12px 24px}.hero{padding:19px;border-radius:23px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:12px}.stat strong{font-size:18px}.grid{grid-template-columns:1fr}.product-grid{grid-template-columns:repeat(2,1fr)}.bottomnav{display:flex}.nav{display:none}.hero-content{margin-top:20px}.date-pill{font-size:10px}}
+@media(min-width:761px){.app{padding-top:24px}.bottomnav{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hero">
+ <div class="topline"><div class="brand"><div class="logo">🛒</div><div><h1>AKILLI SEPET</h1><div class="sub">Alışverişin daha akıllı hali</div></div></div><div class="date-pill" id="today"></div></div>
+ <div class="hero-content"><div><h2>Alışverişini<br>kontrol altına al! ✨</h2><p>Planla, karşılaştır, bütçeni koru.</p></div><div class="hero-emoji">🥑</div></div>
+</header>
+<section class="stats">
+ <div class="stat"><div class="ico">🧺</div><strong id="statItems">0</strong><small>Sepetteki ürün</small></div>
+ <div class="stat"><div class="ico">💳</div><strong id="statTotal">₺0</strong><small>Tahmini toplam</small></div>
+ <div class="stat"><div class="ico">🎯</div><strong id="statBudget">₺0</strong><small>Kalan bütçe</small></div>
+ <div class="stat"><div class="ico">✅</div><strong id="statDone">0</strong><small>Alınan ürün</small></div>
+</section>
+<nav class="nav" id="desktopNav"></nav>
+<main>
+<section class="panel active" id="panel-home">
+ <div class="section-head"><div><h2>Bugünkü sepetin</h2><div class="hint">Alışverişini tek ekrandan yönet.</div></div><button class="btn" onclick="showPanel('list')">+ Ürün ekle</button></div>
+ <div class="grid">
+  <div class="card"><div class="section-head"><div><h2>🧾 Alışveriş listem</h2><div class="hint">Alınacak ürünlerini takip et.</div></div><span class="chip" id="homeCount">0 ürün</span></div><div id="homeList" class="list"></div><button class="btn secondary" style="width:100%;margin-top:12px" onclick="showPanel('list')">Tüm listeyi gör →</button></div>
+  <div class="card"><h2 style="font-size:16px;margin:0">💰 Bütçe kontrolü</h2><div class="hint">Alışveriş bütçeni belirle.</div><div class="formrow" style="margin-top:14px"><div class="field"><label>Toplam bütçe (₺)</label><input id="budgetInput" type="number" min="0" step="0.01" placeholder="Örn. 2500"></div><button class="btn" style="align-self:end" onclick="saveBudget()">Kaydet</button></div><div style="display:flex;justify-content:space-between;margin-top:18px;font-size:12px"><span>Harcanacak tutar</span><strong id="budgetSpent">₺0</strong></div><div class="progress"><span id="budgetBar"></span></div><div class="hint" id="budgetHint">Bütçeni girerek takibe başla.</div><div style="margin-top:18px;padding:13px;border-radius:15px;background:#f3f0ff"><div style="font-size:11px;color:#7b6ab7;font-weight:700">KÜÇÜK İPUCU 💡</div><div style="font-size:12px;margin-top:5px">Alışverişe çıkmadan önce liste hazırla; plansız harcamaları azalt.</div></div></div>
+ </div>
+</section>
+<section class="panel" id="panel-list">
+ <div class="section-head"><div><h2>🛍️ Alışveriş listesi</h2><div class="hint">Ürün ekle, miktarı ve fiyatını düzenle.</div></div><button class="btn" onclick="openAdd()">+ Yeni ürün</button></div>
+ <div class="card"><div class="toolbar"><input class="search" id="listSearch" placeholder="Listemde ürün ara..." oninput="renderList()"><select class="search" style="max-width:135px" id="listFilter" onchange="renderList()"><option value="all">Tümü</option><option value="todo">Alınacak</option><option value="done">Alındı</option></select></div><div id="shoppingList" class="list"></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)"><div><div class="hint">Liste toplamı</div><strong id="listTotal">₺0</strong></div><button class="btn secondary small" onclick="clearDone()">Alınanları temizle</button></div></div>
+</section>
+<section class="panel" id="panel-products">
+ <div class="section-head"><div><h2>🥕 Ürün kataloğu</h2><div class="hint">Sık aldığın ürünleri hızlıca sepete ekle.</div></div></div>
+ <div class="toolbar"><input class="search" id="productSearch" placeholder="Ürün veya kategori ara..." oninput="renderProducts()"></div><div class="chips" id="categoryChips"></div><div class="product-grid" id="productGrid"></div>
+</section>
+<section class="panel" id="panel-compare">
+ <div class="section-head"><div><h2>🏷️ Fiyat karşılaştırma</h2><div class="hint">Market fiyatlarını kendin kaydet, uygun olanı gör.</div></div><button class="btn" onclick="openPrice()">+ Fiyat ekle</button></div>
+ <div class="card"><div class="hint" style="margin-bottom:8px">Kaydettiğin market fiyatları</div><div class="tablewrap" id="compareTable"></div></div>
+</section>
+<section class="panel" id="panel-pantry">
+ <div class="section-head"><div><h2>🏠 Evde ne var?</h2><div class="hint">Stoklarını takip et, eksikleri listeye ekle.</div></div><button class="btn" onclick="openStock()">+ Stok ekle</button></div>
+ <div class="card"><div id="pantryList" class="list"></div></div>
+</section>
+
+<section class="panel" id="panel-live">
+ <div class="section-head"><div><h2>📉 Gerçek fiyat & indirim takibi</h2><div class="hint">Türkiye genelinde, seçtiğin il ve ilçedeki fiyat kayıtlarını ve indirimleri izle.</div></div><span class="chip">Türkiye · 81 il</span></div>
+ <div class="card" style="margin-bottom:13px;background:linear-gradient(120deg,#f0edff,#fff0f7)">
+  <div style="font-weight:900;font-size:15px">🔎 Resmî fiyat kaynağı</div>
+  <div class="hint" style="line-height:1.5;margin:7px 0 12px">Bağlı açık veri akışı, Market Fiyatı kaynak verisini kullanan bağımsız bir projeden gelir ve yaklaşık 6 saatte bir güncellenir. Önemli: mevcut açık akış şu anda İstanbul Anadolu yakasındaki şube kayıtlarını içerir; diğer iller için gerçek kayıt varmış gibi gösterim yapılmaz.</div>
+  <div class="formrow"><button class="btn" onclick="loadPublicMarketFeed()">↻ Gerçek fiyatları yenile</button><button class="btn secondary" onclick="window.open('https://marketfiyati.org.tr/','_blank','noopener')">Resmî kaynağı aç ↗</button></div>
+ </div>
+ <div class="grid">
+  <div class="card"><h2 style="font-size:15px;margin:0">📍 Bölge filtresi</h2><div class="hint">Varsayılan: Türkiye geneli</div>
+   <div class="field" style="margin-top:12px"><label>İl</label><select id="liveProvince" onchange="renderLive()"><option value="Türkiye geneli">Türkiye geneli</option><option>Adana</option><option>Adıyaman</option><option>Afyonkarahisar</option><option>Ağrı</option><option>Aksaray</option><option>Amasya</option><option>Ankara</option><option>Antalya</option><option>Ardahan</option><option>Artvin</option><option>Aydın</option><option>Balıkesir</option><option>Bartın</option><option>Batman</option><option>Bayburt</option><option>Bilecik</option><option>Bingöl</option><option>Bitlis</option><option>Bolu</option><option>Burdur</option><option>Bursa</option><option>Çanakkale</option><option>Çankırı</option><option>Çorum</option><option>Denizli</option><option>Diyarbakır</option><option>Düzce</option><option>Edirne</option><option>Elazığ</option><option>Erzincan</option><option>Erzurum</option><option>Eskişehir</option><option>Gaziantep</option><option>Giresun</option><option>Gümüşhane</option><option>Hakkâri</option><option>Hatay</option><option>Iğdır</option><option>Isparta</option><option>İstanbul</option><option>İzmir</option><option>Kahramanmaraş</option><option>Karabük</option><option>Karaman</option><option>Kars</option><option>Kastamonu</option><option>Kayseri</option><option>Kırıkkale</option><option>Kırklareli</option><option>Kırşehir</option><option>Kilis</option><option>Kocaeli</option><option>Konya</option><option>Kütahya</option><option>Malatya</option><option>Manisa</option><option>Mardin</option><option>Mersin</option><option>Muğla</option><option>Muş</option><option>Nevşehir</option><option>Niğde</option><option>Ordu</option><option>Osmaniye</option><option>Rize</option><option>Sakarya</option><option>Samsun</option><option>Siirt</option><option>Sinop</option><option>Sivas</option><option>Şanlıurfa</option><option>Şırnak</option><option>Tekirdağ</option><option>Tokat</option><option>Trabzon</option><option>Tunceli</option><option>Uşak</option><option>Van</option><option>Yalova</option><option>Yozgat</option><option>Zonguldak</option></select></div>
+   <div class="field" style="margin-top:10px"><label>İlçe (isteğe bağlı)</label><input id="liveDistrict" placeholder="Tüm ilçeler" oninput="renderLive()"></div>
+   <div class="field" style="margin-top:10px"><label>Market</label><select id="liveStore" onchange="renderLive()"><option value="Tümü">Tüm marketler</option><option>A101</option><option>BİM</option><option>ŞOK</option><option>Migros</option><option>CarrefourSA</option><option>Tarım Kredi</option><option>Hakmar</option></select></div>
+   <div class="field" style="margin-top:10px"><label>İndirim alarm eşiği (%)</label><input id="discountThreshold" type="number" min="1" max="99" value="10" onchange="saveLiveSettings()"></div>
+   <button class="btn secondary" style="width:100%;margin-top:12px" onclick="enableNotifications()">🔔 Bildirim iznini aç</button><div class="hint" id="notificationStatus" style="margin-top:8px"></div>
+  </div>
+  <div class="card"><h2 style="font-size:15px;margin:0">🔌 Veri bağlantısı</h2><div class="hint" style="line-height:1.5;margin:6px 0 10px">Varsayılan açık fiyat akışı otomatik bağlıdır. İstersen kendi yetkili HTTPS JSON kaynağını da girebilirsin.</div>
+   <div class="field"><label>Fiyat veri kaynağı URL'si</label><input id="feedUrl" type="url" placeholder="https://sunucun.com/api/prices"></div>
+   <button class="btn" style="width:100%;margin-top:10px" onclick="connectLiveFeed()">Bağlantıyı dene</button><div class="hint" id="feedStatus" style="margin-top:8px">Bağlı veri servisi yok · gerçek zamanlı fiyat gösterilmiyor.</div>
+   <div class="hint" style="margin-top:10px">JSON örneği: <code>{"prices":[{"product":"Süt 1 L","store":"Migros","province":"Denizli","district":"Pamukkale","price":30,"previousPrice":40,"verified":true}]}</code></div>
+  </div>
+ </div>
+ <div class="section-head" style="margin-top:17px"><div><h2>🔥 Fiyat düşüşleri</h2><div class="hint">Yalnız doğrulanmış kaynak kayıtlarında indirim hesaplanır.</div></div><button class="btn secondary small" onclick="document.getElementById('priceImport').click()">JSON içe aktar</button><input id="priceImport" type="file" accept=".json,application/json" hidden onchange="importLivePrices(event)"></div>
+ <div class="card"><div id="liveSummary" class="hint" style="margin-bottom:10px">Henüz doğrulanmış fiyat verisi yok.</div><div id="liveDeals" class="list"></div></div>
+ <div class="section-head" style="margin-top:17px"><div><h2>⭐ Takip ettiğim ürünler</h2><div class="hint">İndirimini görmek istediğin ürünleri takip et.</div></div><button class="btn small" onclick="openTrackProduct()">+ Ürün takip et</button></div>
+ <div class="card"><div id="trackedProducts" class="list"></div></div>
+ <div class="hint" style="line-height:1.5;margin:12px 3px">Bildirim notu: Bu HTML sürümü uygulama açıkken fiyat kontrolü yapabilir. Uygulama kapalıyken otomatik bildirim için sunucu, zamanlanmış kontrol ve Web Push altyapısı gerekir.</div>
+</section>
+
+<section class="panel" id="panel-settings">
+ <div class="section-head"><div><h2>⚙️ Ayarlar ve yedekleme</h2><div class="hint">Verilerin bu cihazda saklanır.</div></div></div>
+ <div class="card">
+  
+  <div class="settings-row" style="display:block">
+    <div><strong>🌐 Türkiye fiyat sunucusu</strong><small>AKILLI SEPET merkezi API adresi. Sunucu kurulduktan sonra buraya gir.</small></div>
+    <div class="formrow" style="margin-top:9px"><input class="search" id="backendApiUrl" placeholder="https://akilli-sepet-api.workers.dev"><button class="btn small" onclick="saveBackendApi()">Kaydet</button></div>
+    <div class="hint" id="backendApiStatus" style="margin-top:7px">Sunucu adresi henüz tanımlanmadı.</div>
+    <button class="btn secondary small" style="margin-top:8px" onclick="testBackendApi()">Sunucuyu test et</button>
+  </div>
+<div class="settings-row"><div><strong>📦 Verileri dışa aktar</strong><small>Alışveriş listesi, bütçe, stok ve fiyatlar JSON dosyası olur.</small></div><button class="btn secondary small" onclick="exportData()">Dışa aktar</button></div>
+  <div class="settings-row"><div><strong>♻️ Yedekten geri yükle</strong><small>Daha önce aldığın Akıllı Sepet JSON yedeğini seç.</small></div><button class="btn secondary small" onclick="document.getElementById('importFile').click()">Dosya seç</button><input id="importFile" type="file" accept=".json,application/json" hidden onchange="importData(event)"></div>
+  <div class="settings-row"><div><strong>🧹 Demo verilerini yükle</strong><small>Örnek ürün kataloğunu yeniden ekler.</small></div><button class="btn secondary small" onclick="resetCatalog()">Yükle</button></div>
+  <div class="settings-row"><div><strong>⚠️ Tüm verileri sıfırla</strong><small>Bu cihazdaki kayıtları siler. Önce yedek almanı öneririz.</small></div><button class="btn danger small" onclick="resetAll()">Sıfırla</button></div>
+ </div>
+ <p class="hint" style="text-align:center;margin:18px 0">AKILLI SEPET · Sürüm 1.0 · Kişisel alışveriş yardımcın 💜</p>
+</section>
+</main>
+</div>
+<nav class="bottomnav" id="mobileNav"></nav>
+<div class="modalback" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h3 id="modalTitle">Ürün ekle</h3><button class="x" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:2}).format(Number(n)||0);
+const categories=['Tümü','Meyve & Sebze','Süt & Kahvaltı','Et & Tavuk','İçecek','Temizlik','Atıştırmalık','Diğer'];
+const icons={'Meyve & Sebze':'🥬','Süt & Kahvaltı':'🥛','Et & Tavuk':'🍗','İçecek':'🥤','Temizlik':'🧼','Atıştırmalık':'🍪','Diğer':'📦'};
+const defaultProducts=[
+ ['Domates','Meyve & Sebze',32,'🍅'],['Salatalık','Meyve & Sebze',28,'🥒'],['Muz','Meyve & Sebze',55,'🍌'],['Elma','Meyve & Sebze',42,'🍎'],['Patates','Meyve & Sebze',25,'🥔'],['Soğan','Meyve & Sebze',22,'🧅'],
+ ['Süt 1 L','Süt & Kahvaltı',35,'🥛'],['Yumurta 10’lu','Süt & Kahvaltı',75,'🥚'],['Peynir 500 g','Süt & Kahvaltı',145,'🧀'],['Yoğurt 1 kg','Süt & Kahvaltı',65,'🥣'],['Tereyağı 250 g','Süt & Kahvaltı',110,'🧈'],
+ ['Tavuk 1 kg','Et & Tavuk',145,'🍗'],['Kıyma 500 g','Et & Tavuk',230,'🥩'],['Balık 1 kg','Et & Tavuk',190,'🐟'],
+ ['Su 5 L','İçecek',25,'💧'],['Meyve suyu','İçecek',45,'🧃'],['Çay 500 g','İçecek',120,'🍵'],
+ ['Bulaşık deterjanı','Temizlik',85,'🧽'],['Çamaşır deterjanı','Temizlik',210,'🫧'],['Tuvalet kağıdı','Temizlik',115,'🧻'],
+ ['Bisküvi','Atıştırmalık',25,'🍪'],['Çikolata','Atıştırmalık',35,'🍫'],['Kuruyemiş 200 g','Atıştırmalık',95,'🥜']
+].map((p,i)=>({id:'p'+(i+1),name:p[0],category:p[1],price:p[2],emoji:p[3]}));
+let state={budget:0,items:[],prices:[],pantry:[],products:defaultProducts};
+try{const saved=localStorage.getItem('akilliSepetV1');if(saved){const parsed=JSON.parse(saved);state={...state,...parsed};}}catch(e){}
+
+const turkeyProvinces=["Adana", "Adıyaman", "Afyonkarahisar", "Ağrı", "Aksaray", "Amasya", "Ankara", "Antalya", "Ardahan", "Artvin", "Aydın", "Balıkesir", "Bartın", "Batman", "Bayburt", "Bilecik", "Bingöl", "Bitlis", "Bolu", "Burdur", "Bursa", "Çanakkale", "Çankırı", "Çorum", "Denizli", "Diyarbakır", "Düzce", "Edirne", "Elazığ", "Erzincan", "Erzurum", "Eskişehir", "Gaziantep", "Giresun", "Gümüşhane", "Hakkâri", "Hatay", "Iğdır", "Isparta", "İstanbul", "İzmir", "Kahramanmaraş", "Karabük", "Karaman", "Kars", "Kastamonu", "Kayseri", "Kırıkkale", "Kırklareli", "Kırşehir", "Kilis", "Kocaeli", "Konya", "Kütahya", "Malatya", "Manisa", "Mardin", "Mersin", "Muğla", "Muş", "Nevşehir", "Niğde", "Ordu", "Osmaniye", "Rize", "Sakarya", "Samsun", "Siirt", "Sinop", "Sivas", "Şanlıurfa", "Şırnak", "Tekirdağ", "Tokat", "Trabzon", "Tunceli", "Uşak", "Van", "Yalova", "Yozgat", "Zonguldak"];
+const denizliDistricts=['Acıpayam','Babadağ','Baklan','Bekilli','Beyağaç','Bozkurt','Buldan','Çal','Çameli','Çardak','Çivril','Güney','Honaz','Kale','Merkezefendi','Pamukkale','Sarayköy','Serinhisar','Tavas'];
+state.livePrices=Array.isArray(state.livePrices)?state.livePrices:[];
+state.tracked=Array.isArray(state.tracked)?state.tracked:[];
+state.feedUrl=state.feedUrl||'';
+state.liveProvince=state.liveProvince||'Türkiye geneli';
+state.liveDistrict=state.liveDistrict||'';
+state.discountThreshold=Number(state.discountThreshold)||10;
+
+let activeCategory='Tümü';
+const tabs=[['home','🏡','Ana sayfa'],['list','🧺','Listem'],['products','🥕','Ürünler'],['compare','🏷️','Fiyatlar'],['pantry','🏠','Stok'],['live','📉','Fiyat takibi'],['settings','⚙️','Ayarlar']];
+function save(){localStorage.setItem('akilliSepetV1',JSON.stringify(state));renderStats();}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function showPanel(name){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));$('panel-'+name).classList.add('active');document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));renderAll();window.scrollTo({top:0,behavior:'smooth'});}
+function navButton(t){return `<button class="tab ${t[0]==='home'?'active':''}" data-tab="${t[0]}" onclick="showPanel('${t[0]}')">${t[1]} ${t[2]}</button>`}
+$('desktopNav').innerHTML=tabs.map(navButton).join('');
+$('mobileNav').innerHTML=tabs.map(t=>`<button class="${t[0]==='home'?'active':''}" data-tab="${t[0]}" onclick="showPanel('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('');
+$('today').textContent=new Intl.DateTimeFormat('tr-TR',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+function total(){return state.items.reduce((s,x)=>s+x.price*x.qty,0)}
+function renderStats(){let t=total(),done=state.items.filter(x=>x.done).length;$('statItems').textContent=state.items.reduce((s,x)=>s+x.qty,0);$('statTotal').textContent=money(t);$('statBudget').textContent=money(state.budget-t);$('statDone').textContent=done;$('budgetSpent').textContent=money(t);$('budgetInput').value=state.budget||'';let pct=state.budget?Math.min(100,t/state.budget*100):0;$('budgetBar').style.width=pct+'%';$('budgetHint').textContent=state.budget?(t>state.budget?'Bütçeni '+money(t-state.budget)+' aştın.':money(state.budget-t)+' bütçen kaldı.'):'Bütçeni girerek takibe başla.'}
+function saveBudget(){state.budget=Math.max(0,Number($('budgetInput').value)||0);save();toast('Bütçen kaydedildi.')}
+function itemRow(x,compact=false){return `<div class="listitem ${x.done?'done':''}"><button class="check ${x.done?'on':''}" onclick="toggleItem('${x.id}')">${x.done?'✓':''}</button><div class="iteminfo"><div class="itemname">${esc(x.name)}</div><div class="itemsub">${esc(x.category||'Diğer')} · ${x.qty} adet · ${money(x.price)} / adet</div></div><div class="itemprice">${money(x.price*x.qty)}</div>${compact?'':`<button class="btn secondary small" onclick="editItem('${x.id}')">Düzenle</button><button class="btn danger small" onclick="deleteItem('${x.id}')">×</button>`}</div>`}
+function renderHome(){let items=state.items.slice(0,4);$('homeCount').textContent=state.items.length+' ürün';$('homeList').innerHTML=items.length?items.map(x=>itemRow(x,true)).join(''):'<div class="empty"><div>🧺</div><strong>Sepetin henüz boş</strong>Ürün ekleyerek başlayabilirsin.</div>'}
+function renderList(){let q=($('listSearch').value||'').toLocaleLowerCase('tr'),f=$('listFilter').value;let items=state.items.filter(x=>x.name.toLocaleLowerCase('tr').includes(q)&&(f==='all'||(f==='done'?x.done:!x.done)));$('shoppingList').innerHTML=items.length?items.map(x=>itemRow(x)).join(''):'<div class="empty"><div>🔎</div><strong>Gösterilecek ürün yok</strong>Aramana uygun ürün bulunamadı.</div>';$('listTotal').textContent=money(total())}
+function renderProducts(){let q=($('productSearch').value||'').toLocaleLowerCase('tr');$('categoryChips').innerHTML=categories.map(c=>`<button class="chip ${activeCategory===c?'selected':''}" onclick="activeCategory='${c}';renderProducts()">${c}</button>`).join('');let list=state.products.filter(p=>(activeCategory==='Tümü'||p.category===activeCategory)&&(p.name.toLocaleLowerCase('tr').includes(q)||p.category.toLocaleLowerCase('tr').includes(q)));$('productGrid').innerHTML=list.map(p=>`<div class="product"><div class="emoji">${p.emoji||'🛍️'}</div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.category)}</div><div class="product-foot"><span class="price">${money(p.price)}</span><button class="add" title="Listeye ekle" onclick="addProduct('${p.id}')">+</button></div></div>`).join('')||'<div class="empty">Ürün bulunamadı.</div>'}
+function renderCompare(){let rows=state.prices.slice().sort((a,b)=>a.product.localeCompare(b.product,'tr'));$('compareTable').innerHTML=rows.length?`<table class="compare"><thead><tr><th>ÜRÜN</th><th>MARKET</th><th>FİYAT</th><th></th></tr></thead><tbody>${rows.map(p=>`<tr><td><b>${esc(p.product)}</b></td><td>${esc(p.store)}</td><td style="color:var(--purple);font-weight:900">${money(p.price)}</td><td><button class="btn danger small" onclick="deletePrice('${p.id}')">Sil</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty"><div>🏷️</div><strong>Henüz fiyat kaydı yok</strong>Farklı marketlerden gördüğün fiyatları ekleyerek karşılaştır.</div>'}
+function renderPantry(){$('pantryList').innerHTML=state.pantry.length?state.pantry.map(p=>`<div class="listitem"><div class="iteminfo"><div class="itemname">${esc(p.name)}</div><div class="itemsub">Stok: ${p.qty} ${esc(p.unit)}</div></div><button class="btn secondary small" onclick="stockToList('${p.id}')">Listeye ekle</button><button class="btn danger small" onclick="deleteStock('${p.id}')">×</button></div>`).join(''):'<div class="empty"><div>🏠</div><strong>Stok listen boş</strong>Evindeki ürünleri ekleyerek takip et.</div>'}
+function renderAll(){renderStats();renderHome();renderList();renderProducts();renderCompare();renderPantry();renderLive()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addProduct(id){let p=state.products.find(x=>x.id===id);if(!p)return;let existing=state.items.find(x=>x.name===p.name&&!x.done);if(existing)existing.qty++;else state.items.push({id:'i'+Date.now(),name:p.name,category:p.category,price:Number(p.price)||0,qty:1,done:false});save();renderAll();toast(p.name+' listeye eklendi.')}
+function toggleItem(id){let x=state.items.find(x=>x.id===id);if(x){x.done=!x.done;save();renderAll()}}
+function deleteItem(id){state.items=state.items.filter(x=>x.id!==id);save();renderAll();toast('Ürün silindi.')}
+function clearDone(){let n=state.items.filter(x=>x.done).length;state.items=state.items.filter(x=>!x.done);save();renderAll();toast(n+' alınan ürün temizlendi.')}
+function openModal(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalBack').classList.add('show')}
+function closeModal(){$('modalBack').classList.remove('show')}
+function openAdd(x=null){let editing=!!x;openModal(editing?'Ürünü düzenle':'Alışveriş listesine ürün ekle',`<div class="field" style="margin-bottom:10px"><label>Ürün adı</label><input id="mName" value="${esc(x?.name||'')}" placeholder="Örn. Ekmek"></div><div class="formrow"><div class="field"><label>Kategori</label><select id="mCat">${categories.slice(1).map(c=>`<option ${x?.category===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="field"><label>Miktar</label><input id="mQty" type="number" min="1" value="${x?.qty||1}"></div></div><div class="field" style="margin:10px 0 15px"><label>Birim fiyat (₺)</label><input id="mPrice" type="number" min="0" step=".01" value="${x?.price??''}" placeholder="0"></div><button class="btn" style="width:100%" onclick="saveItem('${x?.id||''}')">Kaydet</button>`)}
+function saveItem(id){let name=$('mName').value.trim();if(!name){toast('Ürün adı gir.');return}let data={name,category:$('mCat').value,qty:Math.max(1,Number($('mQty').value)||1),price:Math.max(0,Number($('mPrice').value)||0)};if(id){let x=state.items.find(i=>i.id===id);Object.assign(x,data)}else state.items.push({id:'i'+Date.now(),...data,done:false});save();closeModal();renderAll();toast('Ürün kaydedildi.')}
+function editItem(id){let x=state.items.find(i=>i.id===id);if(x)openAdd(x)}
+function openPrice(){openModal('Market fiyatı ekle',`<div class="field" style="margin-bottom:10px"><label>Ürün</label><input id="prProduct" placeholder="Örn. 1 L süt"></div><div class="formrow"><div class="field"><label>Market adı</label><input id="prStore" placeholder="Market adı"></div><div class="field"><label>Fiyat (₺)</label><input id="prPrice" type="number" min="0" step=".01" placeholder="0"></div></div><button class="btn" style="width:100%;margin-top:15px" onclick="savePrice()">Fiyatı kaydet</button>`)}
+function savePrice(){let product=$('prProduct').value.trim(),store=$('prStore').value.trim(),price=Number($('prPrice').value);if(!product||!store||!Number.isFinite(price)||price<0){toast('Ürün, market ve geçerli fiyat gir.');return}state.prices.push({id:'r'+Date.now(),product,store,price});save();closeModal();renderCompare();toast('Market fiyatı kaydedildi.')}
+function deletePrice(id){state.prices=state.prices.filter(x=>x.id!==id);save();renderCompare()}
+function openStock(){openModal('Ev stoğuna ürün ekle',`<div class="field" style="margin-bottom:10px"><label>Ürün adı</label><input id="stName" placeholder="Örn. Pirinç"></div><div class="formrow"><div class="field"><label>Miktar</label><input id="stQty" type="number" min="0" value="1"></div><div class="field"><label>Birim</label><select id="stUnit"><option>adet</option><option>kg</option><option>paket</option><option>litre</option><option>kutu</option></select></div></div><button class="btn" style="width:100%;margin-top:15px" onclick="saveStock()">Stoğa ekle</button>`)}
+function saveStock(){let name=$('stName').value.trim(),qty=Number($('stQty').value);if(!name||!Number.isFinite(qty)||qty<0){toast('Ürün adı ve miktar gir.');return}state.pantry.push({id:'s'+Date.now(),name,qty,unit:$('stUnit').value});save();closeModal();renderPantry();toast('Stok kaydedildi.')}
+function deleteStock(id){state.pantry=state.pantry.filter(x=>x.id!==id);save();renderPantry()}
+function stockToList(id){let p=state.pantry.find(x=>x.id===id);if(p){state.items.push({id:'i'+Date.now(),name:p.name,category:'Diğer',qty:1,price:0,done:false});save();renderAll();toast('Alışveriş listene eklendi.')}}
+function exportData(){let blob=new Blob([JSON.stringify({app:'AKILLI_SEPET',version:1,exportedAt:new Date().toISOString(),state},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='akilli-sepet-yedek-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Yedek dosyası hazırlandı.')}
+function importData(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let data=JSON.parse(r.result);if(!data.state||!Array.isArray(data.state.items))throw Error();if(confirm('Mevcut kayıtların içe aktarılan yedekle değiştirilsin mi?')){state={...state,...data.state};save();renderAll();toast('Yedek geri yüklendi.')}}catch(err){toast('Dosya geçerli Akıllı Sepet yedeği değil.')}e.target.value=''};r.readAsText(file)}
+function resetCatalog(){if(confirm('Ürün kataloğu örnek ürünlerle yenilensin mi?')){state.products=defaultProducts;save();renderAll();toast('Katalog yenilendi.')}}
+function resetAll(){if(confirm('Tüm liste, bütçe, fiyat ve stok kayıtları silinsin mi?')){state={budget:0,items:[],prices:[],pantry:[],products:defaultProducts};save();renderAll();toast('Uygulama verileri sıfırlandı.')}}
+
+function initLiveFilters(){if($('liveProvince'))$('liveProvince').value=state.liveProvince||'Türkiye geneli';if($('liveDistrict'))$('liveDistrict').value=state.liveDistrict||'';if($('feedUrl'))$('feedUrl').value=state.feedUrl||'';if($('discountThreshold'))$('discountThreshold').value=state.discountThreshold||10}
+function saveLiveSettings(){state.discountThreshold=Math.min(99,Math.max(1,Number($('discountThreshold').value)||10));save();renderLive()}
+function liveFiltered(){let province=$('liveProvince')?.value||'Türkiye geneli',district=($('liveDistrict')?.value||'').trim().toLocaleLowerCase('tr'),st=$('liveStore')?.value||'Tümü';state.liveProvince=province;state.liveDistrict=$('liveDistrict')?.value||'';return state.livePrices.filter(p=>(province==='Türkiye geneli'||p.province===province)&&(st==='Tümü'||p.store===st)&&(!district||String(p.district||'').toLocaleLowerCase('tr').includes(district)))}
+function discountPct(p){let old=Number(p.previousPrice),now=Number(p.price);return old>now&&old>0?(old-now)/old*100:0}
+function renderLive(){if(!$('liveDeals'))return;initLiveFilters();let rows=liveFiltered(),verified=rows.filter(p=>p.verified===true),deals=verified.filter(p=>discountPct(p)>=state.discountThreshold).sort((a,b)=>discountPct(b)-discountPct(a)),ordered=verified.slice().sort((a,b)=>discountPct(b)-discountPct(a));let feedRegion=state.liveFeedRegion||'Henüz veri alınmadı';$('liveSummary').textContent=verified.length?`${verified.length} gerçek kaynak fiyat satırı · ${deals.length} indirim fırsatı · Veri alanı: ${feedRegion}`:'Bu konum için bağlı kaynakta fiyat kaydı yok. Farklı il seçildiğinde veri uydurulmaz.';$('liveDeals').innerHTML=ordered.length?ordered.map(p=>`<div class="listitem"><div class="iteminfo"><div class="itemname">${esc(p.product)} · ${esc(p.store)}</div><div class="itemsub">${esc(p.branch||p.district||'')} · Kaynak saati: ${esc(p.sourceTime||'Belirtilmedi')}</div><div class="itemsub">${discountPct(p)>0?`<s>${money(p.previousPrice)}</s> → <b style="color:var(--green)">${money(p.price)}</b>`:`<b>${money(p.price)}</b>`}</div></div>${discountPct(p)>0?`<span class="chip" style="background:#e7fbf3;color:#15966d">%${discountPct(p).toFixed(1)} indirim</span>`:'<span class="chip">Normal fiyat</span>'}</div>`).join(''):'<div class="empty"><div>🔔</div><strong>Bu konumda fiyat kaydı yok</strong>Gerçek kaynak verisi geldiğinde fiyatlar burada listelenir.</div>';$('trackedProducts').innerHTML=state.tracked.length?state.tracked.map(t=>`<div class="listitem"><div class="iteminfo"><div class="itemname">⭐ ${esc(t.name)}</div><div class="itemsub">Fiyat değişimi izleniyor</div></div><button class="btn danger small" onclick="untrackProduct('${t.id}')">Kaldır</button></div>`).join(''):'<div class="empty"><div>⭐</div><strong>Takip listesi boş</strong>Ürün ekleyerek başla.</div>';$('feedStatus').textContent=state.feedUrl?'Bağlı kaynak: '+state.feedUrl:'Bağlı veri servisi yok.';$('notificationStatus').textContent=('Notification'in window)?'Bildirim izni: '+Notification.permission:'Tarayıcı bildirimi desteklenmiyor.'}
+function openTrackProduct(){openModal('Fiyatı takip edilecek ürün',`<div class="field" style="margin-bottom:14px"><label>Ürün adı</label><input id="trackName" placeholder="Örn. Süt 1 L"></div><button class="btn" style="width:100%" onclick="saveTracked()">Takibe al</button>`)}
+function saveTracked(){let name=$('trackName').value.trim();if(!name){toast('Ürün adını yaz.');return}if(!state.tracked.some(t=>t.name.toLocaleLowerCase('tr')===name.toLocaleLowerCase('tr')))state.tracked.push({id:'t'+Date.now(),name});save();closeModal();renderLive();toast('Ürün takibe alındı.')}
+function untrackProduct(id){state.tracked=state.tracked.filter(t=>t.id!==id);save();renderLive()}
+async function enableNotifications(){if(!('Notification'in window)){toast('Bildirim desteklenmiyor.');return}try{await Notification.requestPermission();renderLive();toast('Bildirim izni: '+Notification.permission)}catch(e){toast('Bildirim izni alınamadı.')}}
+function notifyDiscounts(rows){if(!('Notification'in window)||Notification.permission!=='granted')return;rows.filter(p=>p.verified===true&&discountPct(p)>=state.discountThreshold).forEach(p=>new Notification('AKILLI SEPET · İndirim',{body:`${p.product}: ${money(p.previousPrice)} → ${money(p.price)} (%${discountPct(p).toFixed(1)}) · ${p.store}`}))}
+const PUBLIC_MARKET_FEED='https://demiralpozturk.github.io/market-scraper/products_data.json';
+async function loadPublicMarketFeed(){
+ const status=$('feedStatus');if(status)status.textContent='Açık fiyat kaynağına bağlanılıyor…';
+ try{
+  const response=await fetch(PUBLIC_MARKET_FEED,{headers:{Accept:'application/json'},cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data.products))throw new Error('Ürün listesi bulunamadı');
+  const rows=[];
+  for(const product of data.products){
+   for(const price of (Array.isArray(product.prices)?product.prices:[])){
+    const current=Number(price.price),regular=Number(price.regular_price);
+    if(!Number.isFinite(current)||current<0)continue;
+    rows.push({id:String(product.id||'')+'-'+String(price.market||'')+'-'+String(price.store||''),product:product.name||price.full_name||'Ürün',store:price.market||'',branch:price.store||'',province:'İstanbul',district:'Anadolu yakası',price:current,previousPrice:Number.isFinite(regular)?regular:current,verified:true,sourceTime:price.source_time||price.scraped_at||data.price_index_time||'',updatedAt:price.scraped_at||data.last_updated||''});
+   }
+  }
+  state.livePrices=rows;state.feedUrl=PUBLIC_MARKET_FEED;state.liveFeedRegion='İstanbul Anadolu yakası şube kayıtları';state.liveFeedUpdated=data.last_updated||data.price_index_time||new Date().toISOString();save();renderLive();
+  if(status)status.textContent=`Bağlandı · ${rows.length} indirimli şube fiyatı · Kaynak zamanı: ${state.liveFeedUpdated}`;
+  toast('Gerçek fiyat verisi güncellendi.');
+ }catch(err){if(status)status.textContent='Bağlantı kurulamadı: '+err.message+' · İnternet/CORS kontrolü yap.';toast('Fiyat kaynağına erişilemedi.')}
+}
+async function connectLiveFeed(){const url=$('feedUrl').value.trim();if(!url||url===PUBLIC_MARKET_FEED){await loadPublicMarketFeed();return}if(!url.startsWith('https://')){toast('HTTPS adresi gerekli.');return}state.feedUrl=url;save();try{const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(!Array.isArray(data.prices))throw new Error('Özel kaynak için prices dizisi gerekli');state.livePrices=data.prices.filter(x=>x&&typeof x.product==='string'&&typeof x.store==='string'&&Number.isFinite(Number(x.price))).map(x=>({...x,price:Number(x.price),previousPrice:Number(x.previousPrice)||0,verified:x.verified===true}));state.liveFeedRegion='Özel veri sağlayıcısı';save();renderLive();$('feedStatus').textContent='Özel fiyat kaynağına bağlandı.';toast('Fiyat kaynağı bağlandı.')}catch(err){$('feedStatus').textContent='Bağlantı başarısız: '+err.message;toast('Özel fiyat kaynağına bağlanılamadı.')}}
+function importLivePrices(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let data=JSON.parse(r.result),arr=Array.isArray(data)?data:data.prices;if(!Array.isArray(arr))throw Error();state.livePrices=arr.filter(x=>x&&typeof x.product==='string'&&typeof x.store==='string'&&Number.isFinite(Number(x.price))).map(x=>({...x,price:Number(x.price),previousPrice:Number(x.previousPrice)||0,verified:x.verified===true}));save();renderLive();toast(state.livePrices.length+' fiyat kaydı içe aktarıldı.')}catch(e){toast('Geçerli fiyat JSON dosyası değil.')}e.target.value=''};r.readAsText(f)}
+
+
+const backendApiKey='akilliSepetBackendApi';
+function backendApi(){return localStorage.getItem(backendApiKey)||''}
+function saveBackendApi(){let v=$('backendApiUrl').value.trim().replace(/\/+$/,'');if(v&&!v.startsWith('https://')){toast('Sunucu adresi HTTPS olmalı.');return}localStorage.setItem(backendApiKey,v);$('backendApiStatus').textContent=v?'Sunucu adresi kaydedildi.':'Sunucu adresi temizlendi.';toast('Sunucu ayarı kaydedildi.')}
+async function testBackendApi(){let api=backendApi();if(!api){toast('Önce sunucu adresini kaydet.');return}try{let r=await fetch(api+'/api/health');let d=await r.json();$('backendApiStatus').textContent=d.ok?'Sunucu çalışıyor · Veri sağlayıcısı: '+(d.providerConfigured?'ayarlı':'henüz ayarlı'):'Sunucu yanıt verdi ama hazır değil.';toast('Sunucu yanıt verdi.')}catch(e){$('backendApiStatus').textContent='Bağlantı kurulamadı: '+e.message;toast('Sunucuya ulaşılamadı.')}}
+async function fetchBackendPrices(){let api=backendApi();if(!api)return;try{let province=$('liveProvince')?.value||'Türkiye geneli',district=$('liveDistrict')?.value||'',store=$('liveStore')?.value||'Tümü';let q=new URLSearchParams({province,district,store});let r=await fetch(api+'/api/prices?'+q);if(!r.ok)throw Error('HTTP '+r.status);let d=await r.json();if(d.ok&&Array.isArray(d.prices)){state.livePrices=d.prices.map(p=>({...p,verified:p.verified===1||p.verified===true}));state.liveFeedRegion='Merkezi API';save();renderLive()}}catch(e){console.warn('Backend price fetch:',e.message)}}
+
+renderAll();
+if(backendApi())fetchBackendPrices();else loadPublicMarketFeed();
+</script>
+</body>
+</html>
